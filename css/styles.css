@@ -1,0 +1,495 @@
+/* ==========================================================
+   LeadPredictor — styles
+   ========================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg-900: #131a26;
+  --bg-800: #1a2232;
+  --bg-700: #232b3b;
+  --panel: #1f2736;
+  --panel-border: #2e3748;
+  --field-bg: #2a3343;
+  --field-border: #3d4759;
+
+  --text: #f1f4f9;
+  --text-muted: #9aa3b5;
+
+  --bar-prospects: #6b7384;
+  --bar-leads: #aab1bf;
+  --bar-customers: #dfe3ea;
+
+  --accent: #e5e9f0;
+  --track: #4a5366;
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Layout ---------- */
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  min-height: 100vh;
+  padding: 24px;
+  background: linear-gradient(180deg, var(--bg-800) 0%, var(--bg-900) 100%);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* ---------- Generic panel ---------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  align-self: start;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  padding: 4px 4px 0;
+}
+
+.logo-icon {
+  width: 28px;
+  height: 28px;
+  fill: var(--accent);
+}
+
+.logo-text strong {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.logo-text {
+  font-weight: 400;
+  color: var(--text);
+}
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label,
+.slider-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 19px,
+    calc(100% - 13px) 19px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
+}
+
+.field input[type="date"] {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(229, 233, 240, 0.15);
+}
+
+.input-money {
+  position: relative;
+}
+
+.input-money .prefix {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.input-money input {
+  padding-left: 30px;
+}
+
+/* Hide number spinners */
+.input-money input[type="number"]::-webkit-outer-spin-button,
+.input-money input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.input-money input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ---------- Chart ---------- */
+.chart-panel {
+  padding: 24px 24px 16px;
+}
+
+.chart {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  height: 100%;
+}
+
+.chart-axis-y-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  align-self: center;
+}
+
+.chart-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-label {
+  width: 14px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.bar-track {
+  position: relative;
+  flex: 1;
+  height: 38px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--panel-border) 1px, transparent 1px) 0 0 / 10% 100%;
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 0 3px 3px 0;
+  transition: opacity 0.15s ease;
+}
+
+/* Layers are drawn in this order: the widest one (prospects) goes under the others */
+.bar-prospects {
+  background: var(--bar-prospects);
+  z-index: 1;
+}
+
+.bar-leads {
+  background: var(--bar-leads);
+  z-index: 2;
+}
+
+.bar-customers {
+  background: var(--bar-customers);
+  z-index: 3;
+}
+
+.bar-row:hover .bar {
+  opacity: 0.85;
+}
+
+.x-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 24px;
+  padding-top: 6px;
+  border-top: 1px solid var(--panel-border);
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ---------- KPI cards ---------- */
+.kpis {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kpi {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #5b6272 0%, #7d8594 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Lighter cards further down, like in the reference */
+.kpi:nth-child(2) {
+  background: linear-gradient(135deg, #6c7383 0%, #8f96a5 100%);
+}
+
+.kpi:nth-child(3) {
+  background: linear-gradient(135deg, #9aa1b0 0%, #c2c7d1 100%);
+  color: #1a2232;
+}
+
+.kpi:nth-child(3) .kpi-value,
+.kpi:nth-child(3) .kpi-title,
+.kpi:nth-child(3) .kpi-percent {
+  color: #1a2232;
+}
+
+.kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.kpi-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgba(31, 39, 54, 0.35);
+}
+
+.kpi-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--text);
+}
+
+.kpi-percent {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+.kpi-value {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #ffffff;
+  transition: width 0.3s ease;
+}
+
+.kpi:nth-child(3) .progress {
+  background: rgba(26, 34, 50, 0.25);
+}
+
+.kpi:nth-child(3) .progress-fill {
+  background: #1a2232;
+}
+
+/* ---------- Sliders ---------- */
+.sliders-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px 28px;
+}
+
+.slider-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.slider-group label {
+  font-size: 14px;
+}
+
+.slider-group input[type="range"] {
+  width: 100%;
+  height: 8px;
+  margin: 8px 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--track);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.slider-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid var(--bar-leads);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+}
+
+.slider-group input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid var(--bar-leads);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+}
+
+.slider-group input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(229, 233, 240, 0.25);
+}
+
+.slider-value {
+  justify-self: end;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .top-row {
+    grid-template-columns: 1fr;
+  }
+
+  .kpis {
+    flex-direction: row;
+  }
+
+  .kpi {
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .app {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .kpis {
+    flex-direction: column;
+  }
+}
