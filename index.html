@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadPredictor</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== Sidebar: inputs ===== -->
+    <aside class="sidebar">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h18a1 1 0 0 1 .8 1.6L15 13v6l-6 3v-9L2.2 5.6A1 1 0 0 1 3 4z"/>
+        </svg>
+        <span class="logo-text"><strong>Lead</strong>Predictor</span>
+      </div>
+
+      <form class="inputs" id="inputs-form" autocomplete="off">
+        <div class="field">
+          <label for="language">Language</label>
+          <select id="language">
+            <option value="en" selected>English</option>
+            <option value="bg">Български</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="USD" selected>$ US Dollar</option>
+            <option value="EUR">€ Euro</option>
+            <option value="BGN">лв. Bulgarian Lev</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="campaign-start">Campaign Start</label>
+          <input type="date" id="campaign-start" value="2026-05-08">
+        </div>
+
+        <div class="field">
+          <label for="campaign-end">Campaign End</label>
+          <input type="date" id="campaign-end" value="2026-11-04">
+        </div>
+
+        <div class="field">
+          <label for="total-revenue">Total Revenue</label>
+          <div class="input-money">
+            <span class="prefix">$</span>
+            <input type="number" id="total-revenue" min="0" step="any" value="10000">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="avg-order">Avg. Order Value</label>
+          <div class="input-money">
+            <span class="prefix">$</span>
+            <input type="number" id="avg-order" min="0" step="any" value="1000">
+          </div>
+        </div>
+      </form>
+    </aside>
+
+    <!-- ===== Main area ===== -->
+    <main class="main">
+
+      <div class="top-row">
+        <!-- Chart panel: prospects / leads / customers per month -->
+        <section class="panel chart-panel">
+          <div class="chart">
+            <div class="chart-axis-y-title">Months</div>
+            <div class="chart-body">
+
+              <div class="bar-row">
+                <span class="bar-label">1</span>
+                <div class="bar-track">
+                  <div class="bar bar-prospects" style="width: 16.7%;"></div>
+                  <div class="bar bar-leads" style="width: 3.3%;"></div>
+                  <div class="bar bar-customers" style="width: 1.7%;"></div>
+                </div>
+              </div>
+
+              <div class="bar-row">
+                <span class="bar-label">2</span>
+                <div class="bar-track">
+                  <div class="bar bar-prospects" style="width: 33.3%;"></div>
+                  <div class="bar bar-leads" style="width: 6.7%;"></div>
+                  <div class="bar bar-customers" style="width: 2.5%;"></div>
+                </div>
+              </div>
+
+              <div class="bar-row">
+                <span class="bar-label">3</span>
+                <div class="bar-track">
+                  <div class="bar bar-prospects" style="width: 52.5%;"></div>
+                  <div class="bar bar-leads" style="width: 10.8%;"></div>
+                  <div class="bar bar-customers" style="width: 4.2%;"></div>
+                </div>
+              </div>
+
+              <div class="bar-row">
+                <span class="bar-label">4</span>
+                <div class="bar-track">
+                  <div class="bar bar-prospects" style="width: 69.2%;"></div>
+                  <div class="bar bar-leads" style="width: 14.2%;"></div>
+                  <div class="bar bar-customers" style="width: 5.8%;"></div>
+                </div>
+              </div>
+
+              <div class="bar-row">
+                <span class="bar-label">5</span>
+                <div class="bar-track">
+                  <div class="bar bar-prospects" style="width: 86.7%;"></div>
+                  <div class="bar bar-leads" style="width: 17.5%;"></div>
+                  <div class="bar bar-customers" style="width: 6.7%;"></div>
+                </div>
+              </div>
+
+              <div class="bar-row">
+                <span class="bar-label">6</span>
+                <div class="bar-track">
+                  <div class="bar bar-prospects" style="width: 100%;"></div>
+                  <div class="bar bar-leads" style="width: 20%;"></div>
+                  <div class="bar bar-customers" style="width: 8.3%;"></div>
+                </div>
+              </div>
+
+              <div class="x-axis">
+                <span>0 people</span>
+                <span>20 people</span>
+                <span>40 people</span>
+                <span>60 people</span>
+                <span>80 people</span>
+                <span>100 people</span>
+                <span>120 people</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI cards -->
+        <section class="kpis">
+          <article class="kpi">
+            <header class="kpi-head">
+              <span class="kpi-title">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                </span>
+                Prospects
+              </span>
+              <span class="kpi-percent">100%</span>
+            </header>
+            <div class="kpi-value" id="prospects-value">125</div>
+            <div class="progress"><div class="progress-fill" style="width: 100%;"></div></div>
+          </article>
+
+          <article class="kpi">
+            <header class="kpi-head">
+              <span class="kpi-title">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>
+                </span>
+                Leads
+              </span>
+              <span class="kpi-percent">20%</span>
+            </header>
+            <div class="kpi-value" id="leads-value">25</div>
+            <div class="progress"><div class="progress-fill" style="width: 20%;"></div></div>
+          </article>
+
+          <article class="kpi">
+            <header class="kpi-head">
+              <span class="kpi-title">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a4 4 0 0 0 4 4M19 5h2v2a4 4 0 0 1-4 4M10 14h4v3h2v3H8v-3h2z"/></svg>
+                </span>
+                Customers
+              </span>
+              <span class="kpi-percent">8%</span>
+            </header>
+            <div class="kpi-value" id="customers-value">10</div>
+            <div class="progress"><div class="progress-fill" style="width: 8%;"></div></div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Response-rate sliders -->
+      <section class="panel sliders-panel">
+        <div class="slider-group">
+          <label for="lead-rate">Lead Response Rate</label>
+          <input type="range" id="lead-rate" min="0" max="100" step="0.01" value="40">
+          <output for="lead-rate" class="slider-value">40.00%</output>
+        </div>
+
+        <div class="slider-group">
+          <label for="prospect-rate">Prospect Response Rate</label>
+          <input type="range" id="prospect-rate" min="0" max="100" step="0.01" value="20">
+          <output for="prospect-rate" class="slider-value">20.00%</output>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
